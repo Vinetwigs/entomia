@@ -1,135 +1,150 @@
-# Entomia: la wiki
+# Entomia Wiki
 
-Mod ambientale per Minecraft 1.21.1 (NeoForge) che inserisce gli insetti nell'ecosistema.
-Principio: ogni comportamento reale diventa una meccanica, semplificata per il gioco.
+Entomia adds insects to Minecraft 1.21.1 (NeoForge). Every one of them does something a real insect does, simplified so it's fun to play with.
 
-## Afidi
+- [Aphids](#aphids)
+- [Ladybug](#ladybug)
+- [Butterflies](#butterflies)
+- [Earthworm](#earthworm)
+- [Dung and dung beetle](#dung-and-dung-beetle)
+- [Moth](#moth)
+- [Firefly](#firefly)
+- [Cricket](#cricket)
+- [Cicada](#cicada)
+- [Where and when insects appear](#where-and-when-insects-appear)
+- [Advancements](#advancements)
+- [Looking after your farm](#looking-after-your-farm)
 
-Non sono entità: vivono sulle colture (grano, carote, patate, barbabietole) e si riconoscono dai puntini verdi.
+## Aphids
 
-**Quando compaiono.** Solo su colture immature, quando almeno 4 delle 8 piante vicine sono uguali (monocoltura) e non ci sono fiori entro 4 blocchi. La probabilità è `aphidChance` nel file `config/entomia-common.toml` (predefinita 0,03 a ogni random tick).
+Aphids aren't creatures you can hit. They live on crops (wheat, carrots, potatoes and beetroot), and you'll spot them as little green bugs on the plants.
 
-**Conseguenze**
-- la pianta cresce 4 volte più lentamente;
-- può **regredire** di uno stadio;
-- l'infestazione passa alle colture accanto, se senza fiori;
-- al raccolto si ottiene circa metà del bottino.
+**When they appear.** Only on crops that are still growing, when at least 4 of the 8 plants around them are the same kind and there are no flowers within 4 blocks. The `aphidChance` option controls how often it happens.
 
-**Come difendersi**
-- piantare fiori vicino al campo (prevenzione);
-- alternare colture diverse (prevenzione);
-- liberare coccinelle (cura);
-- raccogliere o togliere le piante colpite.
+**What they do**
 
-## Coccinella
+- The plant grows about four times more slowly.
+- It can slip back a growth stage.
+- They spread to the plants next to it, unless there are flowers nearby.
+- You get roughly half the harvest.
 
-**Dove.** Pianure, pianure di girasoli, prati, foreste e foreste fiorite, su erba e con luce.
+**How to deal with them**
 
-**Comportamento**
-- vola per spostarsi (apre le elitre e batte le ali) e si posa quando è ferma;
-- cerca le colture con afidi entro 8 blocchi e li mangia;
-- senza prede si avvicina ai fiori;
-- fugge dai ragni.
+- Plant flowers near the field.
+- Mix different crops.
+- Release some ladybugs.
+- Pull up the affected plants.
 
-**Riproduzione.** Dopo 4 pasti nasce una nuova coccinella, se ce ne sono meno di 6 entro 16 blocchi.
+## Ladybug
 
-**Predatori**
-- **Ragni** (anche delle caverne): la cacciano.
-- **Rane:** la catturano con la lingua.
-- Galline e pappagalli non la toccano: in natura i colori vivaci avvisano gli uccelli che ha un sapore cattivo.
+Found on grass in plains, sunflower plains, meadows, forests and flower forests.
 
-**Coccinella in bottiglia.** Clic con una bottiglia di vetro per catturarla; clic su un blocco per liberarla (torna la bottiglia). Una coccinella liberata così non sparisce quando ti allontani.
+Ladybugs fly from place to place and land when they have nothing to do. They look for crops with aphids and eat them. With no aphids around, they hang out near flowers. They keep away from spiders.
 
-**Forma gialla.** Circa 3 coccinelle su 100 sono gialle (25 su 100 i figli di una gialla). Restano gialle anche in bottiglia.
+**Breeding.** After four meals a ladybug has a baby, as long as there are fewer than six of them nearby.
 
-## Farfalle
+**Predators.** Spiders hunt them and frogs eat them. Chickens and parrots leave them alone, because in real life those bright colours tell birds that ladybugs taste awful.
 
-Le adulte volano tra fiori e colture, impollinando: una visita a una coltura immatura può farla crescere di uno stadio. Dopo 3 visite depongono un bruco sulla pianta ospite, se è entro 4 blocchi e la zona non è affollata.
+**Ladybug in a bottle.** Use a glass bottle on a ladybug to catch it, then use it on a block to let it out where you need it. You get the bottle back, and a ladybug you release this way won't disappear when you walk off.
 
-| Specie | Biomi principali | Pianta ospite |
+**Yellow ladybugs.** About 3 in 100 are yellow. The babies of a yellow one have a 1 in 4 chance of taking after their parent. They stay yellow in the bottle too.
+
+## Butterflies
+
+Butterflies drift between flowers and crops. A visit to a growing crop can push it forward one stage. After three visits they leave a caterpillar on their host plant, if there's one within 4 blocks and the area isn't already crowded.
+
+| Species | Where to find it | Host plant |
 |---|---|---|
-| Cavolaia | pianure, foreste, paludi, fiumi | barbabietole |
-| Macaone | pianure, prati, savane | carote |
-| Vanessa io | foreste, taighe | felci |
-| Monarca | girasoli, savane, foreste fiorite | dente di leone, girasole |
-| Morfo blu | giungle | liane, foglie della giungla |
-| Aurora | foreste fiorite, prati, betulle | allium |
-| Apollo | prati, ciliegi, alture | tappeto di muschio |
-| Antiopa | taighe e betulle | foglie di betulla |
+| Cabbage White | plains, forests, swamps, rivers | beetroot |
+| Swallowtail | plains, meadows, savannas | carrots |
+| Peacock | forests, taigas | ferns |
+| Monarch | sunflower plains, savannas, flower forests | dandelions, sunflowers |
+| Blue Morpho | jungles | vines, jungle leaves |
+| Orange Tip | flower forests, meadows, birch forests | allium |
+| Apollo | meadows, cherry groves, high ground | moss carpet |
+| Camberwell Beauty | taigas, birch forests | birch leaves |
 
-**Ciclo vitale.** Bruco (2 minuti) → crisalide (2 minuti) → farfalla della stessa specie.
+**Life cycle.** A caterpillar turns into a chrysalis after two minutes, and two minutes later a butterfly of the same species comes out.
 
-**Danno.** I bruchi rosicchiano la pianta ospite: su carote e barbabietole possono farla regredire.
+**Watch your crops.** Caterpillars nibble their host plant. On carrots and beetroot this can set the crop back.
 
-**Predatori.** Le galline beccano bruchi e crisalidi; le rane mangiano bruchi e farfalle.
+**Predators.** Chickens peck at caterpillars and chrysalises. Frogs eat caterpillars and butterflies.
 
-## Lombrico
+## Earthworm
 
-Si trova **zappando** terra o erba: 5% di base, 20% con acqua vicina, 35% sotto la pioggia.
+Hoe dirt or grass and you might turn one up. It's rare on dry ground, more likely near water and most likely in the rain.
 
-- **Compostiera:** quasi sempre aggiunge un livello (85%).
-- **Esca:** tienilo nell'altra mano mentre peschi. Quando prendi un pesce se ne consuma uno, e nel 50% dei casi ottieni un secondo pesce.
-- **Galline:** è il loro cibo, si possono allevare con i lombrichi.
+- **Composting:** it almost always adds a layer.
+- **Bait:** hold it in your other hand while fishing. Each fish you catch uses one, and half the time you get a second fish.
+- **Chicken feed:** you can breed chickens with it.
 
-## Letame e scarabeo stercorario
+## Dung and dung beetle
 
-**Letame.** Mucche, pecore, maiali e cavalli ogni tanto lo lasciano sull'erba (in media ogni 5 minuti, `dungInterval` nel config; non succede con `mobGriefing` disattivato). Al massimo 4 mucchietti nella stessa zona; col tempo scompaiono. Si raccoglie e si composta.
+**Dung.** Cows, sheep, pigs and horses leave it on the grass every now and then, about once every five minutes each. You won't get more than four piles in one spot, and they weather away over time. You can pick them up and compost them. Turning off `mobGriefing` stops animals from leaving any.
 
-**Scarabeo.** Arriva attirato dall'odore (o con l'uovo generatore). Stacca una pallina, la fa rotolare via e la interra: le colture entro 2 blocchi dal punto possono crescere di uno stadio.
+**Dung beetle.** The smell brings them in. A beetle cuts out a ball, rolls it away and buries it, and crops within 2 blocks of that spot may grow a stage.
 
-**Predatori:** le rane.
+**Predators.** Frogs.
 
-**Come sfruttarlo:** tieni il pascolo accanto al campo.
+**Tip.** Keep your pasture next to your field.
 
-## Falena
+## Moth
 
-Vola di notte sui prati e nei boschi ed è **attratta dalle luci** forti (torce, lanterne).
+Moths fly over meadows and woods at night, and they're drawn to bright lights such as torches and lanterns.
 
-**Trappola per falene:** una lanterna con 4 fili intorno. Cattura fino a 4 falene; clic a mano vuota per raccoglierle.
+**Moth trap.** Craft it with a lantern in the middle and a piece of string on each of its four sides. It holds up to four moths. Right-click it with an empty hand to collect them.
 
-La falena raccolta è cibo per le galline, esca da pesca (come il lombrico) e materiale da compost.
+A collected moth works as chicken feed, fishing bait (like the earthworm) or compost.
 
-## Lucciola
+## Firefly
 
-Compare di notte **vicino all'acqua e lontano dalle luci artificiali**: se la vedi, quel posto è sano. Lampeggia e di giorno sparisce.
+Fireflies come out at night near water and away from artificial light, so seeing them is a good sign about the place. They flash as they float around, and they're gone by day.
 
-Clic con una bottiglia di vetro: ottieni la **lucciola in bottiglia**, una piccola lampada da appoggiare (luce 10).
+**Firefly in a bottle.** Catch one with a glass bottle and you get a little lamp you can place anywhere.
 
-## Grillo
+## Cricket
 
-Vive sui prati e **canta di notte**, più in fretta nei biomi caldi. **Tace circa 2 minuti prima della pioggia**: se i grilli smettono all'improvviso, sta per piovere.
+Crickets live in the grass and sing at night, faster in warm places. They fall silent about two minutes before rain. If they all stop at once, find a roof.
 
-## Cicala
+## Cicada
 
-Sta aggrappata ai **tronchi** e frinisce nei giorni asciutti. Se ti avvicini a meno di 4 blocchi, smette.
+Cicadas cling to tree trunks and buzz on dry days. Get closer than 4 blocks and they stop. If their log is broken, they die.
 
-## Avanzamenti
+## Where and when insects appear
 
-Sono nella scheda **Entomia**.
+Insects appear on the surface, between 12 and 48 blocks from you, in groups of one to three. Each species has its own limit.
 
-| Avanzamento | Come si ottiene |
+| Insect | When | Notes |
+|---|---|---|
+| Ladybugs and butterflies | day | open sky, on grass |
+| Moths | night | open sky, on grass |
+| Fireflies | night | near water, away from lamps |
+| Crickets | night | on grass |
+| Cicadas | day | on tree trunks |
+| Dung beetles | any time | drawn by dung |
+
+The `doMobSpawning` game rule turns natural spawning off.
+
+## Advancements
+
+You'll find them in the **Entomia** tab.
+
+| Advancement | How to get it |
 |---|---|
-| Ospiti indesiderati | Raccogli una coltura infestata dagli afidi |
-| Rimedio naturale | Cattura una coccinella in una bottiglia |
-| Rarità dorata | Cattura una coccinella gialla |
-| Ali sul prato | Avvicinati a una farfalla |
-| Lepidotterologo | Osserva tutte le otto specie di farfalle |
-| Terra viva | Trova un lombrico zappando |
-| Non si butta niente | Raccogli il letame di un animale al pascolo |
-| Luce nella notte | Costruisci una trappola per falene |
-| Come falene | Raccogli una falena da una trappola |
-| Una luce in bottiglia | Cattura una lucciola, segno di un luogo sano |
-| Meglio delle previsioni | Stai vicino ai grilli quando tacciono prima della pioggia |
+| Unwanted Guests | Harvest a crop infested with aphids |
+| Natural Remedy | Catch a ladybug in a glass bottle |
+| Golden Rarity | Catch a yellow ladybug |
+| Wings in the Meadow | Get close to a butterfly |
+| Lepidopterist | Observe all eight butterfly species |
+| Living Soil | Find an earthworm by hoeing |
+| Nothing Goes to Waste | Collect the dung of a grazing animal |
+| Night Light | Craft a moth trap |
+| Moth to a Flame | Collect a moth from a trap |
+| A Light in a Bottle | Catch a firefly |
+| Better Than a Forecast | Be near crickets as they fall silent before rain |
 
-## Dove e quando compaiono
+## Looking after your farm
 
-Gli insetti nascono in superficie, tra 12 e 48 blocchi dal giocatore, a gruppi di 1-3, con un limite proprio per specie. Coccinelle e farfalle di giorno; falene, lucciole (vicino all'acqua) e grilli di notte; cicale di giorno sui tronchi. Lo scarabeo arriva con il letame.
+A packed field with no flowers invites aphids, and aphids mean a poor harvest. Flowers and ladybugs set things right. Spiders and frogs near the field will thin out your ladybugs, so keep the area well lit and think twice before building next to a swamp.
 
-## Il ciclo dell'orto
-
-Campo fitto senza fiori → afidi → raccolto ridotto. Coccinelle e fiori riportano l'equilibrio. Ragni e rane vicino all'orto riducono le coccinelle: conviene illuminare il campo.
-
-## In programma
-Larva di coccinella.
-
-I suoni e le loro licenze sono in [CREDITS.md](CREDITS.md).
+Sound recordings and their licenses are listed in [CREDITS](CREDITS.md).
