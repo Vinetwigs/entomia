@@ -81,9 +81,23 @@ Si trova **zappando** terra o erba: 5% di base, 20% con acqua vicina, 35% sotto 
 
 **Come sfruttarlo:** tieni il pascolo accanto al campo.
 
+## Falena
+
+Vola di notte sui prati e nei boschi ed è **attratta dalle luci** forti (torce, lanterne).
+
+**Trappola per falene:** una lanterna con 4 fili intorno. Cattura fino a 4 falene; clic a mano vuota per raccoglierle.
+
+La falena raccolta è cibo per le galline, esca da pesca (come il lombrico) e materiale da compost.
+
+## Lucciola
+
+Compare di notte **vicino all'acqua e lontano dalle luci artificiali**: se la vedi, quel posto è sano. Lampeggia e di giorno sparisce.
+
+Clic con una bottiglia di vetro: ottieni la **lucciola in bottiglia**, una piccola lampada da appoggiare (luce 10).
+
 ## Il ciclo dell'orto
 
 Campo fitto senza fiori → afidi → raccolto ridotto. Coccinelle e fiori riportano l'equilibrio. Ragni e rane vicino all'orto riducono le coccinelle: conviene illuminare il campo.
 
 ## In programma
-Larva di coccinella, grillo, cicala, falena, lucciola.
+Larva di coccinella, grillo, cicala.

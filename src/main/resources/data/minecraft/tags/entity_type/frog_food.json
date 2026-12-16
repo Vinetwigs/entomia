@@ -3,6 +3,8 @@
     "entomia:ladybug",
     "entomia:butterfly",
     "entomia:caterpillar",
-    "entomia:dung_beetle"
+    "entomia:dung_beetle",
+    "entomia:moth",
+    "entomia:firefly"
   ]
 }

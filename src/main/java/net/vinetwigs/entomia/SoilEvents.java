@@ -44,7 +44,7 @@ public class SoilEvents {
         Player player = event.getEntity();
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack bait = player.getItemInHand(hand);
-            if (!bait.is(Entomia.EARTHWORM.get())) continue;
+            if (!bait.is(Entomia.EARTHWORM.get()) && !bait.is(Entomia.MOTH_ITEM.get())) continue;
             var hook = event.getHookEntity();
             event.getDrops().stream().filter(drop -> drop.is(ItemTags.FISHES)).findFirst().ifPresent(fish -> {
                 bait.consume(1, player);

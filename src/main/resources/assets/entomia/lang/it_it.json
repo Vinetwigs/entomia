@@ -11,5 +11,13 @@
   "item.entomia.earthworm": "Lombrico",
   "item.entomia.dung": "Letame",
   "block.entomia.dung_pat": "Mucchietto di letame",
-  "entomia.configuration.dungInterval": "Intervallo del letame"
+  "entomia.configuration.dungInterval": "Intervallo del letame",
+  "entity.entomia.moth": "Falena",
+  "entity.entomia.firefly": "Lucciola",
+  "item.entomia.moth_spawn_egg": "Uovo generatore di falena",
+  "item.entomia.firefly_spawn_egg": "Uovo generatore di lucciola",
+  "item.entomia.moth": "Falena",
+  "block.entomia.moth_trap": "Trappola per falene",
+  "item.entomia.firefly_bottle": "Lucciola in bottiglia",
+  "block.entomia.firefly_jar": "Lucciola in bottiglia"
 }

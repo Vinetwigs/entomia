@@ -11,5 +11,13 @@
   "item.entomia.earthworm": "Earthworm",
   "item.entomia.dung": "Dung",
   "block.entomia.dung_pat": "Dung Pat",
-  "entomia.configuration.dungInterval": "Dung interval"
+  "entomia.configuration.dungInterval": "Dung interval",
+  "entity.entomia.moth": "Moth",
+  "entity.entomia.firefly": "Firefly",
+  "item.entomia.moth_spawn_egg": "Moth Spawn Egg",
+  "item.entomia.firefly_spawn_egg": "Firefly Spawn Egg",
+  "item.entomia.moth": "Moth",
+  "block.entomia.moth_trap": "Moth Trap",
+  "item.entomia.firefly_bottle": "Firefly in a Bottle",
+  "block.entomia.firefly_jar": "Firefly in a Bottle"
 }

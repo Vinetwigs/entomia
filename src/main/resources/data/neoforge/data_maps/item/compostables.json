@@ -5,6 +5,9 @@
     },
     "entomia:dung": {
       "chance": 0.65
+    },
+    "entomia:moth": {
+      "chance": 0.5
     }
   }
 }

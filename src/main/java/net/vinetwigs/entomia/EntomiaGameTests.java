@@ -96,7 +96,8 @@ public class EntomiaGameTests {
             for (int z = 0; z < 5; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.DIRT);
         }
         BlockPos dung = new BlockPos(3, 2, 2);
-        SoilEvents.dropDung(helper.getLevel(), helper.absolutePos(dung));
+        // Placed directly: dropDung may call in a second beetle that steals the pat.
+        helper.setBlock(dung, Entomia.DUNG_PAT.get());
         helper.assertBlockPresent(Entomia.DUNG_PAT.get(), dung);
         DungBeetle beetle = helper.spawn(Entomia.DUNG_BEETLE.get(), new BlockPos(1, 2, 2));
         boolean[] carried = {false};
@@ -105,5 +106,17 @@ public class EntomiaGameTests {
             helper.assertBlockNotPresent(Entomia.DUNG_PAT.get(), dung);
             helper.assertTrue(carried[0] && !beetle.isCarrying(), "ball not buried yet");
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void trapCatchesMoth(GameTestHelper helper) {
+        BlockPos trap = new BlockPos(2, 2, 2);
+        // A floor, or the moth drops out of reach before the trap looks around.
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        }
+        helper.setBlock(trap, Entomia.MOTH_TRAP.get());
+        helper.spawn(Entomia.MOTH.get(), new BlockPos(3, 2, 2));
+        helper.succeedWhen(() -> helper.assertBlockProperty(trap, MothTrapBlock.MOTHS, 1));
     }
 }

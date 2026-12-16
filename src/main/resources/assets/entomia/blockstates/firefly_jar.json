@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entomia:block/firefly_jar"
+    }
+  }
+}

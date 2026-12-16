@@ -5,7 +5,13 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -58,6 +64,28 @@ public class Entomia {
             () -> EntityType.Builder.of(DungBeetle::new, MobCategory.AMBIENT).sized(0.35F, 0.2F).eyeHeight(0.1F).build("dung_beetle"));
     public static final DeferredItem<Item> DUNG_BEETLE_SPAWN_EGG = ITEMS.register("dung_beetle_spawn_egg",
             () -> new DeferredSpawnEggItem(DUNG_BEETLE, 0x252A3D, 0x6B4A2C, new Item.Properties()));
+    public static final DeferredHolder<EntityType<?>, EntityType<Moth>> MOTH = ENTITIES.register("moth",
+            () -> EntityType.Builder.of(Moth::new, MobCategory.AMBIENT).sized(0.35F, 0.2F).eyeHeight(0.1F).build("moth"));
+    public static final DeferredItem<Item> MOTH_SPAWN_EGG = ITEMS.register("moth_spawn_egg",
+            () -> new DeferredSpawnEggItem(MOTH, 0xD9CFB8, 0x7D6D58, new Item.Properties()));
+    public static final DeferredHolder<EntityType<?>, EntityType<Firefly>> FIREFLY = ENTITIES.register("firefly",
+            () -> EntityType.Builder.of(Firefly::new, MobCategory.AMBIENT).sized(0.2F, 0.2F).eyeHeight(0.1F).build("firefly"));
+    public static final DeferredItem<Item> FIREFLY_SPAWN_EGG = ITEMS.register("firefly_spawn_egg",
+            () -> new DeferredSpawnEggItem(FIREFLY, 0x231D22, 0xE8FF7A, new Item.Properties()));
+    public static final DeferredBlock<MothTrapBlock> MOTH_TRAP = BLOCKS.register("moth_trap",
+            () -> new MothTrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.8F).sound(SoundType.LANTERN)
+                    .lightLevel(state -> 12).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> FIREFLY_JAR = BLOCKS.register("firefly_jar",
+            () -> new Block(BlockBehaviour.Properties.of().instabreak().sound(SoundType.GLASS).lightLevel(state -> 10).noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)) {
+                @Override
+                protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+                    return Block.box(5, 0, 5, 11, 9, 11);
+                }
+            });
+    public static final DeferredItem<BlockItem> MOTH_TRAP_ITEM = ITEMS.registerSimpleBlockItem("moth_trap", MOTH_TRAP);
+    public static final DeferredItem<BlockItem> FIREFLY_BOTTLE = ITEMS.registerSimpleBlockItem("firefly_bottle", FIREFLY_JAR);
+    public static final DeferredItem<Item> MOTH_ITEM = ITEMS.registerSimpleItem("moth", new Item.Properties());
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> APHID = PARTICLES.register("aphid",
             () -> new SimpleParticleType(false));
     public static final DeferredItem<Item> LADYBUG_JAR = ITEMS.register("ladybug_jar",
@@ -75,8 +103,14 @@ public class Entomia {
             event.put(BUTTERFLY.get(), FlyingInsect.createAttributes().build());
             event.put(CATERPILLAR.get(), Caterpillar.createAttributes().build());
             event.put(DUNG_BEETLE.get(), DungBeetle.createAttributes().build());
+            event.put(MOTH.get(), FlyingInsect.createAttributes().build());
+            event.put(FIREFLY.get(), FlyingInsect.createAttributes().build());
         });
         bus.addListener((RegisterSpawnPlacementsEvent event) -> {
+            event.register(MOTH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Moth::canSpawnAtNight, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(FIREFLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Firefly::canSpawnNearWater, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             event.register(LADYBUG.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     FlyingInsect::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             event.register(BUTTERFLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -87,11 +121,18 @@ public class Entomia {
                 event.accept(LADYBUG_SPAWN_EGG);
                 event.accept(BUTTERFLY_SPAWN_EGG);
                 event.accept(DUNG_BEETLE_SPAWN_EGG);
+                event.accept(MOTH_SPAWN_EGG);
+                event.accept(FIREFLY_SPAWN_EGG);
             }
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(LADYBUG_JAR);
             if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 event.accept(EARTHWORM);
                 event.accept(DUNG);
+                event.accept(MOTH_ITEM);
+            }
+            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                event.accept(MOTH_TRAP_ITEM);
+                event.accept(FIREFLY_BOTTLE);
             }
         });
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent event) -> {

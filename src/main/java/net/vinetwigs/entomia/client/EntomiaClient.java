@@ -2,6 +2,7 @@ package net.vinetwigs.entomia.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
@@ -18,6 +19,8 @@ import net.vinetwigs.entomia.Butterfly;
 import net.vinetwigs.entomia.Caterpillar;
 import net.vinetwigs.entomia.DungBeetle;
 import net.vinetwigs.entomia.Entomia;
+import net.vinetwigs.entomia.Firefly;
+import net.vinetwigs.entomia.Moth;
 import net.vinetwigs.entomia.Ladybug;
 
 @EventBusSubscriber(modid = Entomia.MODID, value = Dist.CLIENT)
@@ -29,9 +32,15 @@ public class EntomiaClient {
 
     private static final ModelLayerLocation DUNG_BEETLE = new ModelLayerLocation(id("dung_beetle"), "main");
 
+    private static final ModelLayerLocation MOTH = new ModelLayerLocation(id("moth"), "main");
+
+    private static final ModelLayerLocation FIREFLY = new ModelLayerLocation(id("firefly"), "main");
+
     @SubscribeEvent
     static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LADYBUG, LadybugModel::createBodyLayer);
+        event.registerLayerDefinition(FIREFLY, FireflyModel::createBodyLayer);
+        event.registerLayerDefinition(MOTH, MothModel::createBodyLayer);
         event.registerLayerDefinition(BUTTERFLY, ButterflyModel::createBodyLayer);
         event.registerLayerDefinition(CATERPILLAR, CaterpillarModel::createBodyLayer);
         event.registerLayerDefinition(DUNG_BEETLE, DungBeetleModel::createBodyLayer);
@@ -40,6 +49,8 @@ public class EntomiaClient {
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Entomia.LADYBUG.get(), LadybugRenderer::new);
+        event.registerEntityRenderer(Entomia.FIREFLY.get(), FireflyRenderer::new);
+        event.registerEntityRenderer(Entomia.MOTH.get(), MothRenderer::new);
         event.registerEntityRenderer(Entomia.BUTTERFLY.get(), ButterflyRenderer::new);
         event.registerEntityRenderer(Entomia.CATERPILLAR.get(), CaterpillarRenderer::new);
         event.registerEntityRenderer(Entomia.DUNG_BEETLE.get(), DungBeetleRenderer::new);
@@ -116,6 +127,44 @@ public class EntomiaClient {
         @Override
         public ResourceLocation getTextureLocation(DungBeetle beetle) {
             return id("textures/entity/dung_beetle.png");
+        }
+    }
+
+    private static class MothRenderer extends MobRenderer<Moth, MothModel> {
+        MothRenderer(EntityRendererProvider.Context context) {
+            super(context, new MothModel(context.bakeLayer(MOTH)), 0.12F);
+        }
+
+        @Override
+        protected void scale(Moth insect, PoseStack pose, float partialTick) {
+            pose.scale(0.7F, 0.7F, 0.7F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Moth insect) {
+            return id("textures/entity/moth.png");
+        }
+    }
+
+    private static class FireflyRenderer extends MobRenderer<Firefly, FireflyModel> {
+        FireflyRenderer(EntityRendererProvider.Context context) {
+            super(context, new FireflyModel(context.bakeLayer(FIREFLY)), 0.0F);
+        }
+
+        @Override
+        protected void scale(Firefly insect, PoseStack pose, float partialTick) {
+            pose.scale(0.8F, 0.8F, 0.8F);
+        }
+
+        // Full bright while flashing.
+        @Override
+        protected int getBlockLightLevel(Firefly firefly, BlockPos pos) {
+            return firefly.isGlowing() ? 15 : super.getBlockLightLevel(firefly, pos);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Firefly insect) {
+            return id("textures/entity/firefly.png");
         }
     }
 
