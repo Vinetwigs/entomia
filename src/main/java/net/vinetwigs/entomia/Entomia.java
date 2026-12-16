@@ -16,7 +16,6 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
@@ -25,7 +24,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -33,7 +31,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -48,9 +45,9 @@ public class Entomia {
     private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<Ladybug>> LADYBUG = ENTITIES.register("ladybug",
-            () -> EntityType.Builder.of(Ladybug::new, MobCategory.AMBIENT).sized(0.3F, 0.2F).eyeHeight(0.1F).build("ladybug"));
+            () -> EntityType.Builder.of(Ladybug::new, MobCategory.MISC).sized(0.3F, 0.2F).eyeHeight(0.1F).build("ladybug"));
     public static final DeferredHolder<EntityType<?>, EntityType<Butterfly>> BUTTERFLY = ENTITIES.register("butterfly",
-            () -> EntityType.Builder.of(Butterfly::new, MobCategory.AMBIENT).sized(0.4F, 0.2F).eyeHeight(0.1F).build("butterfly"));
+            () -> EntityType.Builder.of(Butterfly::new, MobCategory.MISC).sized(0.4F, 0.2F).eyeHeight(0.1F).build("butterfly"));
     public static final DeferredHolder<EntityType<?>, EntityType<Caterpillar>> CATERPILLAR = ENTITIES.register("caterpillar",
             () -> EntityType.Builder.of(Caterpillar::new, MobCategory.MISC).sized(0.3F, 0.2F).eyeHeight(0.1F).build("caterpillar"));
     public static final DeferredItem<Item> BUTTERFLY_SPAWN_EGG = ITEMS.register("butterfly_spawn_egg",
@@ -61,15 +58,15 @@ public class Entomia {
     public static final DeferredItem<BlockItem> DUNG = ITEMS.registerSimpleBlockItem("dung", DUNG_PAT);
     public static final DeferredItem<Item> EARTHWORM = ITEMS.registerSimpleItem("earthworm", new Item.Properties());
     public static final DeferredHolder<EntityType<?>, EntityType<DungBeetle>> DUNG_BEETLE = ENTITIES.register("dung_beetle",
-            () -> EntityType.Builder.of(DungBeetle::new, MobCategory.AMBIENT).sized(0.35F, 0.2F).eyeHeight(0.1F).build("dung_beetle"));
+            () -> EntityType.Builder.of(DungBeetle::new, MobCategory.MISC).sized(0.35F, 0.2F).eyeHeight(0.1F).build("dung_beetle"));
     public static final DeferredItem<Item> DUNG_BEETLE_SPAWN_EGG = ITEMS.register("dung_beetle_spawn_egg",
             () -> new DeferredSpawnEggItem(DUNG_BEETLE, 0x252A3D, 0x6B4A2C, new Item.Properties()));
     public static final DeferredHolder<EntityType<?>, EntityType<Moth>> MOTH = ENTITIES.register("moth",
-            () -> EntityType.Builder.of(Moth::new, MobCategory.AMBIENT).sized(0.35F, 0.2F).eyeHeight(0.1F).build("moth"));
+            () -> EntityType.Builder.of(Moth::new, MobCategory.MISC).sized(0.35F, 0.2F).eyeHeight(0.1F).build("moth"));
     public static final DeferredItem<Item> MOTH_SPAWN_EGG = ITEMS.register("moth_spawn_egg",
             () -> new DeferredSpawnEggItem(MOTH, 0xD9CFB8, 0x7D6D58, new Item.Properties()));
     public static final DeferredHolder<EntityType<?>, EntityType<Firefly>> FIREFLY = ENTITIES.register("firefly",
-            () -> EntityType.Builder.of(Firefly::new, MobCategory.AMBIENT).sized(0.2F, 0.2F).eyeHeight(0.1F).build("firefly"));
+            () -> EntityType.Builder.of(Firefly::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).build("firefly"));
     public static final DeferredItem<Item> FIREFLY_SPAWN_EGG = ITEMS.register("firefly_spawn_egg",
             () -> new DeferredSpawnEggItem(FIREFLY, 0x231D22, 0xE8FF7A, new Item.Properties()));
     public static final DeferredBlock<MothTrapBlock> MOTH_TRAP = BLOCKS.register("moth_trap",
@@ -80,7 +77,7 @@ public class Entomia {
                     .pushReaction(PushReaction.DESTROY)) {
                 @Override
                 protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Block.box(5, 0, 5, 11, 9, 11);
+                    return Block.box(5, 0, 5, 11, 11, 11);
                 }
             });
     public static final DeferredItem<BlockItem> MOTH_TRAP_ITEM = ITEMS.registerSimpleBlockItem("moth_trap", MOTH_TRAP);
@@ -105,16 +102,6 @@ public class Entomia {
             event.put(DUNG_BEETLE.get(), DungBeetle.createAttributes().build());
             event.put(MOTH.get(), FlyingInsect.createAttributes().build());
             event.put(FIREFLY.get(), FlyingInsect.createAttributes().build());
-        });
-        bus.addListener((RegisterSpawnPlacementsEvent event) -> {
-            event.register(MOTH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    Moth::canSpawnAtNight, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-            event.register(FIREFLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    Firefly::canSpawnNearWater, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-            event.register(LADYBUG.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    FlyingInsect::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-            event.register(BUTTERFLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    FlyingInsect::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         });
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {

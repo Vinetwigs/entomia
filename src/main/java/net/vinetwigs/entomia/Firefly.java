@@ -17,11 +17,16 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.phys.Vec3;
 
 /** A sign of a healthy spot: wet, and free of artificial light. Gone by day. */
 public class Firefly extends FlyingInsect {
     public Firefly(EntityType<? extends Firefly> type, Level level) {
         super(type, level);
+        // Stays airborne instead of dropping when idle.
+        moveControl = new FlyingMoveControl(this, 20, true);
+        setNoGravity(true);
     }
 
     public static boolean canSpawnNearWater(EntityType<? extends Mob> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
@@ -38,7 +43,20 @@ public class Firefly extends FlyingInsect {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new LowFlightGoal());
+        goalSelector.addGoal(1, new DriftGoal());
+    }
+
+    /** Picks a new spot almost as soon as it reaches one, a bit above the ground. */
+    private class DriftGoal extends LowFlightGoal {
+        DriftGoal() {
+            setInterval(5);
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            Vec3 ground = super.getPosition();
+            return ground == null ? null : ground.add(0, 0.5 + random.nextFloat() * 1.5, 0);
+        }
     }
 
     @Override

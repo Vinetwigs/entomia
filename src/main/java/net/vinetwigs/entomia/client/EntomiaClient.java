@@ -2,7 +2,12 @@ package net.vinetwigs.entomia.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
@@ -149,6 +154,7 @@ public class EntomiaClient {
     private static class FireflyRenderer extends MobRenderer<Firefly, FireflyModel> {
         FireflyRenderer(EntityRendererProvider.Context context) {
             super(context, new FireflyModel(context.bakeLayer(FIREFLY)), 0.0F);
+            addLayer(new FireflyGlow(this));
         }
 
         @Override
@@ -156,15 +162,24 @@ public class EntomiaClient {
             pose.scale(0.8F, 0.8F, 0.8F);
         }
 
-        // Full bright while flashing.
-        @Override
-        protected int getBlockLightLevel(Firefly firefly, BlockPos pos) {
-            return firefly.isGlowing() ? 15 : super.getBlockLightLevel(firefly, pos);
-        }
-
         @Override
         public ResourceLocation getTextureLocation(Firefly insect) {
             return id("textures/entity/firefly.png");
+        }
+    }
+
+    /** Draws the lantern alone, unaffected by darkness. */
+    private static class FireflyGlow extends RenderLayer<Firefly, FireflyModel> {
+        FireflyGlow(RenderLayerParent<Firefly, FireflyModel> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Firefly firefly, float limbSwing,
+                float limbSwingAmount, float partialTick, float age, float headYaw, float headPitch) {
+            if (!firefly.isGlowing()) return;
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(id("textures/entity/firefly_glow.png"))),
+                    LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
     }
 

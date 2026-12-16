@@ -17,7 +17,7 @@ import net.minecraft.world.level.BlockGetter;
 public class MothTrapBlock extends Block {
     public static final int CAPACITY = 4;
     public static final IntegerProperty MOTHS = IntegerProperty.create("moths", 0, CAPACITY);
-    private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 11, 12);
+    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 13, 14);
 
     public MothTrapBlock(Properties properties) {
         super(properties);

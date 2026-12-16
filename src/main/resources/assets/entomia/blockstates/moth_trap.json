@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "moths=0": {
       "model": "entomia:block/moth_trap"
+    },
+    "moths=1": {
+      "model": "entomia:block/moth_trap_full"
+    },
+    "moths=2": {
+      "model": "entomia:block/moth_trap_full"
+    },
+    "moths=3": {
+      "model": "entomia:block/moth_trap_full"
+    },
+    "moths=4": {
+      "model": "entomia:block/moth_trap_full"
     }
   }
 }

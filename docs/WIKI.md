@@ -95,6 +95,10 @@ Compare di notte **vicino all'acqua e lontano dalle luci artificiali**: se la ve
 
 Clic con una bottiglia di vetro: ottieni la **lucciola in bottiglia**, una piccola lampada da appoggiare (luce 10).
 
+## Dove e quando compaiono
+
+Gli insetti nascono in superficie, tra 12 e 48 blocchi dal giocatore, a gruppi di 1-3, con un limite proprio per specie. Coccinelle e farfalle di giorno; falene e lucciole di notte (le lucciole vicino all'acqua). Lo scarabeo arriva con il letame.
+
 ## Il ciclo dell'orto
 
 Campo fitto senza fiori → afidi → raccolto ridotto. Coccinelle e fiori riportano l'equilibrio. Ragni e rane vicino all'orto riducono le coccinelle: conviene illuminare il campo.

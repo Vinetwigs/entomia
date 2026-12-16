@@ -1,6 +1,5 @@
 {
-  "type": "neoforge:add_spawns",
-  "biomes": [
+  "values": [
     "minecraft:bamboo_jungle",
     "minecraft:birch_forest",
     "minecraft:cherry_grove",
@@ -21,11 +20,5 @@
     "minecraft:swamp",
     "minecraft:taiga",
     "minecraft:windswept_hills"
-  ],
-  "spawners": {
-    "type": "entomia:butterfly",
-    "weight": 12,
-    "minCount": 1,
-    "maxCount": 3
-  }
+  ]
 }

@@ -119,4 +119,19 @@ public class EntomiaGameTests {
         helper.spawn(Entomia.MOTH.get(), new BlockPos(3, 2, 2));
         helper.succeedWhen(() -> helper.assertBlockProperty(trap, MothTrapBlock.MOTHS, 1));
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void spawnerPutsInsectsOnTheSurface(GameTestHelper helper) {
+        var origin = helper.absolutePos(new BlockPos(2, 2, 2));
+        var level = helper.getLevel();
+        // The test world is flat grass, so any loaded column around the test will do.
+        var anywhere = new InsectSpawner.Entry(Entomia.LADYBUG, net.minecraft.tags.BiomeTags.IS_OVERWORLD, 100,
+                (where, pos) -> true);
+        helper.succeedWhen(() -> {
+            InsectSpawner.attempt(level, origin, anywhere);
+            var bugs = level.getEntitiesOfClass(Ladybug.class, new net.minecraft.world.phys.AABB(origin).inflate(60, 80, 60),
+                    bug -> !bug.blockPosition().closerThan(origin, 11));
+            helper.assertTrue(!bugs.isEmpty(), "nothing spawned");
+        });
+    }
 }

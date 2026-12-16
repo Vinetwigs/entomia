@@ -1,6 +1,5 @@
 {
-  "type": "neoforge:add_spawns",
-  "biomes": [
+  "values": [
     "minecraft:plains",
     "minecraft:sunflower_plains",
     "minecraft:forest",
@@ -9,11 +8,5 @@
     "minecraft:flower_forest",
     "minecraft:meadow",
     "minecraft:taiga"
-  ],
-  "spawners": {
-    "type": "entomia:moth",
-    "weight": 10,
-    "minCount": 1,
-    "maxCount": 3
-  }
+  ]
 }
