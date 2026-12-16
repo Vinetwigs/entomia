@@ -73,7 +73,7 @@ You need Java 21.
 
 On Windows, use `.\gradlew` instead of `./gradlew`.
 
-Models are in `art/` as Blockbench files. After editing the entity textures, run `python art/make_vanilla_style.py` (it needs Pillow) to apply the shading again.
+Models are in `art/` as Blockbench files.
 
 ## License
 
