@@ -150,4 +150,15 @@ public class EntomiaGameTests {
             helper.succeed();
         });
     }
+
+    // A malformed advancement is dropped with only a log line, so check they all loaded.
+    @GameTest(template = "empty")
+    public static void advancementsLoad(GameTestHelper helper) {
+        var advancements = helper.getLevel().getServer().getAdvancements();
+        for (String name : new String[] {"root", "aphids", "ladybug", "yellow_ladybug", "butterfly", "all_butterflies", "earthworm", "dung", "moth_trap", "moth", "firefly", "weather_cricket"}) {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Entomia.MODID, name);
+            helper.assertTrue(advancements.get(id) != null, "missing advancement " + name);
+        }
+        helper.succeed();
+    }
 }

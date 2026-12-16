@@ -103,6 +103,24 @@ Vive sui prati e **canta di notte**, più in fretta nei biomi caldi. **Tace circ
 
 Sta aggrappata ai **tronchi** e frinisce nei giorni asciutti. Se ti avvicini a meno di 4 blocchi, smette.
 
+## Avanzamenti
+
+Sono nella scheda **Entomia**.
+
+| Avanzamento | Come si ottiene |
+|---|---|
+| Ospiti indesiderati | Raccogli una coltura infestata dagli afidi |
+| Rimedio naturale | Cattura una coccinella in una bottiglia |
+| Rarità dorata | Cattura una coccinella gialla |
+| Ali sul prato | Avvicinati a una farfalla |
+| Lepidotterologo | Osserva tutte le otto specie di farfalle |
+| Terra viva | Trova un lombrico zappando |
+| Non si butta niente | Raccogli il letame di un animale al pascolo |
+| Luce nella notte | Costruisci una trappola per falene |
+| Come falene | Raccogli una falena da una trappola |
+| Una luce in bottiglia | Cattura una lucciola, segno di un luogo sano |
+| Meglio delle previsioni | Stai vicino ai grilli quando tacciono prima della pioggia |
+
 ## Dove e quando compaiono
 
 Gli insetti nascono in superficie, tra 12 e 48 blocchi dal giocatore, a gruppi di 1-3, con un limite proprio per specie. Coccinelle e farfalle di giorno; falene, lucciole (vicino all'acqua) e grilli di notte; cicale di giorno sui tronchi. Lo scarabeo arriva con il letame.

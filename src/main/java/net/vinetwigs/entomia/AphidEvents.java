@@ -3,6 +3,7 @@ package net.vinetwigs.entomia;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -59,6 +60,7 @@ public class AphidEvents {
         Aphids aphids = Aphids.get(event.getLevel());
         if (!aphids.has(event.getPos())) return;
         aphids.remove(event.getPos());
+        if (event.getBreaker() instanceof ServerPlayer player) Discoveries.award(player, "aphids", "harvested");
         event.getDrops().forEach(drop -> drop.getItem().setCount(Math.max(1, drop.getItem().getCount() / 2)));
         if (event.getDrops().size() > 1) event.getDrops().remove(event.getDrops().size() - 1);
     }

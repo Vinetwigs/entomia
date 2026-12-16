@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:earthworm"
+    },
+    "title": {
+      "translate": "advancements.entomia.earthworm.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.earthworm.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "entomia:earthworm"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "entomia:root"
+}

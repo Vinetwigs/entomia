@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.entomia.weather_cricket.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.weather_cricket.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "heard": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "entomia:root"
+}

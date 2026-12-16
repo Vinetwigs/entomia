@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:ladybug_jar"
+    },
+    "title": {
+      "translate": "advancements.entomia.root.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/moss_block.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

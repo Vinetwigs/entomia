@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:firefly_bottle"
+    },
+    "title": {
+      "translate": "advancements.entomia.firefly.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.firefly.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "entomia:firefly_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "entomia:root"
+}

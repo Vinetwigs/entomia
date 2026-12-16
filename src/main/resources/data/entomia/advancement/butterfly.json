@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:poppy"
+    },
+    "title": {
+      "translate": "advancements.entomia.butterfly.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.butterfly.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "seen": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "entomia:root"
+}

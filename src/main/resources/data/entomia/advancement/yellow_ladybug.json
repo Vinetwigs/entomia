@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:ladybug_jar"
+    },
+    "title": {
+      "translate": "advancements.entomia.yellow_ladybug.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.yellow_ladybug.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "entomia:ladybug_jar",
+            "components": {
+              "minecraft:custom_model_data": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "entomia:ladybug"
+}

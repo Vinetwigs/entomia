@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:moth_trap"
+    },
+    "title": {
+      "translate": "advancements.entomia.moth_trap.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.moth_trap.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "entomia:moth_trap"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "entomia:root"
+}

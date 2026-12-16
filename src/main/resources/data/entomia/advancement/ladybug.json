@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "entomia:ladybug_jar"
+    },
+    "title": {
+      "translate": "advancements.entomia.ladybug.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.ladybug.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "entomia:ladybug_jar"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "entomia:aphids"
+}

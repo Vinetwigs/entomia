@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.entomia.all_butterflies.title"
+    },
+    "description": {
+      "translate": "advancements.entomia.all_butterflies.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "cabbage_white": {
+      "trigger": "minecraft:impossible"
+    },
+    "swallowtail": {
+      "trigger": "minecraft:impossible"
+    },
+    "peacock": {
+      "trigger": "minecraft:impossible"
+    },
+    "monarch": {
+      "trigger": "minecraft:impossible"
+    },
+    "morpho": {
+      "trigger": "minecraft:impossible"
+    },
+    "orange_tip": {
+      "trigger": "minecraft:impossible"
+    },
+    "apollo": {
+      "trigger": "minecraft:impossible"
+    },
+    "camberwell_beauty": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "entomia:butterfly"
+}
