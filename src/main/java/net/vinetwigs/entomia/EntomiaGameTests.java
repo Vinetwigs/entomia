@@ -126,12 +126,28 @@ public class EntomiaGameTests {
         var level = helper.getLevel();
         // The test world is flat grass, so any loaded column around the test will do.
         var anywhere = new InsectSpawner.Entry(Entomia.LADYBUG, net.minecraft.tags.BiomeTags.IS_OVERWORLD, 100,
-                (where, pos) -> true);
+                (where, pos) -> pos);
         helper.succeedWhen(() -> {
             InsectSpawner.attempt(level, origin, anywhere);
             var bugs = level.getEntitiesOfClass(Ladybug.class, new net.minecraft.world.phys.AABB(origin).inflate(60, 80, 60),
                     bug -> !bug.blockPosition().closerThan(origin, 11));
             helper.assertTrue(!bugs.isEmpty(), "nothing spawned");
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void cicadaClingsToTrunk(GameTestHelper helper) {
+        for (int y = 1; y <= 3; y++) helper.setBlock(new BlockPos(2, y, 2), Blocks.OAK_LOG);
+        Cicada cicada = helper.spawn(Entomia.CICADA.get(), new BlockPos(3, 2, 2));
+        helper.runAfterDelay(40, () -> {
+            double fromTrunk = cicada.getX() - helper.absolutePos(new BlockPos(3, 2, 2)).getX();
+            helper.assertTrue(cicada.isNoGravity() && fromTrunk < 0.2, "not on the trunk: " + fromTrunk);
+            helper.assertTrue(cicada.getHealth() == cicada.getMaxHealth(), "hurt by the trunk");
+            helper.setBlock(new BlockPos(2, 2, 2), Blocks.AIR);
+        });
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(!cicada.isAlive(), "survived its trunk");
+            helper.succeed();
         });
     }
 }

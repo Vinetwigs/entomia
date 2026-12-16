@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:swamp",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle"
+  ]
+}

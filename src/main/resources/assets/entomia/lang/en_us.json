@@ -19,5 +19,11 @@
   "item.entomia.moth": "Moth",
   "block.entomia.moth_trap": "Moth Trap",
   "item.entomia.firefly_bottle": "Firefly in a Bottle",
-  "block.entomia.firefly_jar": "Firefly in a Bottle"
+  "block.entomia.firefly_jar": "Firefly in a Bottle",
+  "entity.entomia.cricket": "Cricket",
+  "entity.entomia.cicada": "Cicada",
+  "item.entomia.cricket_spawn_egg": "Cricket Spawn Egg",
+  "item.entomia.cicada_spawn_egg": "Cicada Spawn Egg",
+  "subtitles.entomia.cricket": "Cricket chirps",
+  "subtitles.entomia.cicada": "Cicada buzzes"
 }

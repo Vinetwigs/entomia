@@ -23,6 +23,8 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.vinetwigs.entomia.Butterfly;
 import net.vinetwigs.entomia.Caterpillar;
 import net.vinetwigs.entomia.DungBeetle;
+import net.vinetwigs.entomia.Cricket;
+import net.vinetwigs.entomia.Cicada;
 import net.vinetwigs.entomia.Entomia;
 import net.vinetwigs.entomia.Firefly;
 import net.vinetwigs.entomia.Moth;
@@ -41,9 +43,15 @@ public class EntomiaClient {
 
     private static final ModelLayerLocation FIREFLY = new ModelLayerLocation(id("firefly"), "main");
 
+    private static final ModelLayerLocation CRICKET = new ModelLayerLocation(id("cricket"), "main");
+
+    private static final ModelLayerLocation CICADA = new ModelLayerLocation(id("cicada"), "main");
+
     @SubscribeEvent
     static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LADYBUG, LadybugModel::createBodyLayer);
+        event.registerLayerDefinition(CICADA, CicadaModel::createBodyLayer);
+        event.registerLayerDefinition(CRICKET, CricketModel::createBodyLayer);
         event.registerLayerDefinition(FIREFLY, FireflyModel::createBodyLayer);
         event.registerLayerDefinition(MOTH, MothModel::createBodyLayer);
         event.registerLayerDefinition(BUTTERFLY, ButterflyModel::createBodyLayer);
@@ -54,6 +62,8 @@ public class EntomiaClient {
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Entomia.LADYBUG.get(), LadybugRenderer::new);
+        event.registerEntityRenderer(Entomia.CICADA.get(), CicadaRenderer::new);
+        event.registerEntityRenderer(Entomia.CRICKET.get(), CricketRenderer::new);
         event.registerEntityRenderer(Entomia.FIREFLY.get(), FireflyRenderer::new);
         event.registerEntityRenderer(Entomia.MOTH.get(), MothRenderer::new);
         event.registerEntityRenderer(Entomia.BUTTERFLY.get(), ButterflyRenderer::new);
@@ -180,6 +190,38 @@ public class EntomiaClient {
             if (!firefly.isGlowing()) return;
             getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(id("textures/entity/firefly_glow.png"))),
                     LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        }
+    }
+
+    private static class CricketRenderer extends MobRenderer<Cricket, CricketModel> {
+        CricketRenderer(EntityRendererProvider.Context context) {
+            super(context, new CricketModel(context.bakeLayer(CRICKET)), 0.1F);
+        }
+
+        @Override
+        protected void scale(Cricket insect, PoseStack pose, float partialTick) {
+            pose.scale(0.8F, 0.8F, 0.8F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Cricket insect) {
+            return id("textures/entity/cricket.png");
+        }
+    }
+
+    private static class CicadaRenderer extends MobRenderer<Cicada, CicadaModel> {
+        CicadaRenderer(EntityRendererProvider.Context context) {
+            super(context, new CicadaModel(context.bakeLayer(CICADA)), 0.1F);
+        }
+
+        @Override
+        protected void scale(Cicada insect, PoseStack pose, float partialTick) {
+            pose.scale(0.8F, 0.8F, 0.8F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Cicada insect) {
+            return id("textures/entity/cicada.png");
         }
     }
 

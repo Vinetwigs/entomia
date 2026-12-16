@@ -5,6 +5,8 @@
     "entomia:caterpillar",
     "entomia:dung_beetle",
     "entomia:moth",
-    "entomia:firefly"
+    "entomia:firefly",
+    "entomia:cricket",
+    "entomia:cicada"
   ]
 }

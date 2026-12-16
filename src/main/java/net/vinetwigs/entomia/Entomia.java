@@ -14,6 +14,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
@@ -40,6 +42,7 @@ public class Entomia {
     public static final String MODID = "entomia";
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
     private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
@@ -83,6 +86,18 @@ public class Entomia {
     public static final DeferredItem<BlockItem> MOTH_TRAP_ITEM = ITEMS.registerSimpleBlockItem("moth_trap", MOTH_TRAP);
     public static final DeferredItem<BlockItem> FIREFLY_BOTTLE = ITEMS.registerSimpleBlockItem("firefly_bottle", FIREFLY_JAR);
     public static final DeferredItem<Item> MOTH_ITEM = ITEMS.registerSimpleItem("moth", new Item.Properties());
+    public static final DeferredHolder<EntityType<?>, EntityType<Cricket>> CRICKET = ENTITIES.register("cricket",
+            () -> EntityType.Builder.of(Cricket::new, MobCategory.MISC).sized(0.25F, 0.2F).eyeHeight(0.1F).build("cricket"));
+    public static final DeferredItem<Item> CRICKET_SPAWN_EGG = ITEMS.register("cricket_spawn_egg",
+            () -> new DeferredSpawnEggItem(CRICKET, 0x3A2C1C, 0x8A6A3C, new Item.Properties()));
+    public static final DeferredHolder<SoundEvent, SoundEvent> CRICKET_SONG = SOUNDS.register("cricket",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "cricket")));
+    public static final DeferredHolder<EntityType<?>, EntityType<Cicada>> CICADA = ENTITIES.register("cicada",
+            () -> EntityType.Builder.of(Cicada::new, MobCategory.MISC).sized(0.2F, 0.35F).eyeHeight(0.1F).build("cicada"));
+    public static final DeferredItem<Item> CICADA_SPAWN_EGG = ITEMS.register("cicada_spawn_egg",
+            () -> new DeferredSpawnEggItem(CICADA, 0x4D5A33, 0xD8E2DF, new Item.Properties()));
+    public static final DeferredHolder<SoundEvent, SoundEvent> CICADA_SONG = SOUNDS.register("cicada",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "cicada")));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> APHID = PARTICLES.register("aphid",
             () -> new SimpleParticleType(false));
     public static final DeferredItem<Item> LADYBUG_JAR = ITEMS.register("ladybug_jar",
@@ -95,11 +110,14 @@ public class Entomia {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         PARTICLES.register(bus);
+        SOUNDS.register(bus);
         bus.addListener((EntityAttributeCreationEvent event) -> {
             event.put(LADYBUG.get(), FlyingInsect.createAttributes().build());
             event.put(BUTTERFLY.get(), FlyingInsect.createAttributes().build());
             event.put(CATERPILLAR.get(), Caterpillar.createAttributes().build());
             event.put(DUNG_BEETLE.get(), DungBeetle.createAttributes().build());
+            event.put(CRICKET.get(), Cricket.createAttributes().build());
+            event.put(CICADA.get(), Cicada.createAttributes().build());
             event.put(MOTH.get(), FlyingInsect.createAttributes().build());
             event.put(FIREFLY.get(), FlyingInsect.createAttributes().build());
         });
@@ -110,6 +128,8 @@ public class Entomia {
                 event.accept(DUNG_BEETLE_SPAWN_EGG);
                 event.accept(MOTH_SPAWN_EGG);
                 event.accept(FIREFLY_SPAWN_EGG);
+                event.accept(CRICKET_SPAWN_EGG);
+                event.accept(CICADA_SPAWN_EGG);
             }
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(LADYBUG_JAR);
             if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

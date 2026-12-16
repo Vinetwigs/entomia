@@ -19,5 +19,11 @@
   "item.entomia.moth": "Falena",
   "block.entomia.moth_trap": "Trappola per falene",
   "item.entomia.firefly_bottle": "Lucciola in bottiglia",
-  "block.entomia.firefly_jar": "Lucciola in bottiglia"
+  "block.entomia.firefly_jar": "Lucciola in bottiglia",
+  "entity.entomia.cricket": "Grillo",
+  "entity.entomia.cicada": "Cicala",
+  "item.entomia.cricket_spawn_egg": "Uovo generatore di grillo",
+  "item.entomia.cicada_spawn_egg": "Uovo generatore di cicala",
+  "subtitles.entomia.cricket": "Un grillo canta",
+  "subtitles.entomia.cicada": "Una cicala frinisce"
 }

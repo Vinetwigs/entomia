@@ -1,0 +1,20 @@
+{
+  "cricket": {
+    "subtitle": "subtitles.entomia.cricket",
+    "sounds": [
+      {
+        "name": "entomia:cricket",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "cicada": {
+    "subtitle": "subtitles.entomia.cicada",
+    "sounds": [
+      {
+        "name": "entomia:cicada",
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}
