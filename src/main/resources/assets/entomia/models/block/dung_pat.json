@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "dung": "entomia:block/dung_pat",
+    "particle": "entomia:block/dung_pat"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dung"
+        },
+        "south": {
+          "texture": "#dung"
+        },
+        "east": {
+          "texture": "#dung"
+        },
+        "west": {
+          "texture": "#dung"
+        },
+        "up": {
+          "texture": "#dung"
+        },
+        "down": {
+          "texture": "#dung"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        4
+      ],
+      "to": [
+        11,
+        4,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dung"
+        },
+        "south": {
+          "texture": "#dung"
+        },
+        "east": {
+          "texture": "#dung"
+        },
+        "west": {
+          "texture": "#dung"
+        },
+        "up": {
+          "texture": "#dung"
+        },
+        "down": {
+          "texture": "#dung"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        9,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dung"
+        },
+        "south": {
+          "texture": "#dung"
+        },
+        "east": {
+          "texture": "#dung"
+        },
+        "west": {
+          "texture": "#dung"
+        },
+        "up": {
+          "texture": "#dung"
+        },
+        "down": {
+          "texture": "#dung"
+        }
+      }
+    }
+  ]
+}

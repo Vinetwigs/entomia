@@ -1,0 +1,10 @@
+{
+  "values": {
+    "entomia:earthworm": {
+      "chance": 0.85
+    },
+    "entomia:dung": {
+      "chance": 0.65
+    }
+  }
+}

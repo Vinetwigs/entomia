@@ -1,0 +1,109 @@
+package net.vinetwigs.entomia;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(Entomia.MODID)
+@PrefixGameTestTemplate(false)
+public class EntomiaGameTests {
+    private static final BlockPos CROP = new BlockPos(3, 2, 2);
+
+    private static void plant(GameTestHelper helper) {
+        for (int x = 1; x <= 3; x++) helper.setBlock(new BlockPos(x, 1, 2), Blocks.FARMLAND);
+        helper.setBlock(CROP, Blocks.WHEAT);
+        Aphids.get(helper.getLevel()).add(helper.absolutePos(CROP));
+    }
+
+    @GameTest(template = "empty")
+    public static void aphidsSlowCrops(GameTestHelper helper) {
+        plant(helper);
+        BlockPos pos = helper.absolutePos(CROP);
+        int grown = 0;
+        for (int i = 0; i < 200; i++) {
+            if (CommonHooks.canCropGrow(helper.getLevel(), pos, helper.getBlockState(CROP), true)) grown++;
+        }
+        helper.assertTrue(grown > 0 && grown < 100, "infested crop grew " + grown + "/200 times");
+        Aphids.get(helper.getLevel()).remove(pos);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void ladybugEatsAphids(GameTestHelper helper) {
+        plant(helper);
+        helper.spawn(Entomia.LADYBUG.get(), new BlockPos(1, 2, 2));
+        helper.succeedWhen(() -> helper.assertTrue(!Aphids.get(helper.getLevel()).has(helper.absolutePos(CROP)), "aphids still there"));
+    }
+
+    @GameTest(template = "empty")
+    public static void infestedHarvestIsForgotten(GameTestHelper helper) {
+        plant(helper);
+        helper.getLevel().destroyBlock(helper.absolutePos(CROP), true, helper.makeMockPlayer(GameType.SURVIVAL));
+        helper.assertTrue(!Aphids.get(helper.getLevel()).has(helper.absolutePos(CROP)), "aphids survived the harvest");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void offspringOnFarmlandSurvives(GameTestHelper helper) {
+        plant(helper);
+        Ladybug parent = helper.spawn(Entomia.LADYBUG.get(), new BlockPos(1, 2, 2));
+        helper.runAfterDelay(20, () -> {
+            for (int i = 0; i < 4; i++) parent.eatAphids(helper.getLevel(), helper.absolutePos(CROP));
+        });
+        helper.runAfterDelay(80, () -> {
+            var bugs = helper.getLevel().getEntitiesOfClass(Ladybug.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(CROP)).inflate(12));
+            helper.assertTrue(bugs.size() >= 2 && bugs.stream().allMatch(b -> b.getHealth() == b.getMaxHealth()),
+                    "offspring missing or hurt: " + bugs.size());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void chrysalisBecomesSameSpecies(GameTestHelper helper) {
+        Caterpillar caterpillar = helper.spawn(Entomia.CATERPILLAR.get(), new BlockPos(2, 2, 2));
+        caterpillar.setSpecies(Species.MONARCH);
+        caterpillar.setStageTicks(Caterpillar.STAGE_TICKS - 5);
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(caterpillar.isPupa(), "no chrysalis");
+            caterpillar.setStageTicks(Caterpillar.STAGE_TICKS - 5);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(helper.getLevel()
+                .getEntitiesOfClass(Butterfly.class, caterpillar.getBoundingBox().inflate(8)).stream()
+                .anyMatch(b -> b.species() == Species.MONARCH), "no monarch"));
+    }
+
+    @GameTest(template = "empty")
+    public static void butterflyLaysOnHostPlant(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.FARMLAND);
+        helper.setBlock(new BlockPos(2, 2, 2), Blocks.CARROTS);
+        Butterfly butterfly = helper.spawn(Entomia.BUTTERFLY.get(), new BlockPos(2, 3, 2));
+        butterfly.setSpecies(Species.SWALLOWTAIL);
+        helper.assertTrue(butterfly.layEgg(helper.getLevel()), "no egg laid");
+        helper.assertEntityPresent(Entomia.CATERPILLAR.get());
+        helper.assertTrue(!butterfly.layEgg(helper.getLevel()), "second egg on the same block");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void beetleBuriesDung(GameTestHelper helper) {
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.DIRT);
+        }
+        BlockPos dung = new BlockPos(3, 2, 2);
+        SoilEvents.dropDung(helper.getLevel(), helper.absolutePos(dung));
+        helper.assertBlockPresent(Entomia.DUNG_PAT.get(), dung);
+        DungBeetle beetle = helper.spawn(Entomia.DUNG_BEETLE.get(), new BlockPos(1, 2, 2));
+        boolean[] carried = {false};
+        helper.onEachTick(() -> carried[0] |= beetle.isCarrying());
+        helper.succeedWhen(() -> {
+            helper.assertBlockNotPresent(Entomia.DUNG_PAT.get(), dung);
+            helper.assertTrue(carried[0] && !beetle.isCarrying(), "ball not buried yet");
+        });
+    }
+}

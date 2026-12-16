@@ -1,0 +1,15 @@
+{
+  "entity.entomia.ladybug": "Ladybug",
+  "item.entomia.ladybug_jar": "Ladybug in a Bottle",
+  "item.entomia.ladybug_spawn_egg": "Ladybug Spawn Egg",
+  "entomia.configuration.aphidChance": "Aphid chance",
+  "entity.entomia.butterfly": "Butterfly",
+  "entity.entomia.caterpillar": "Caterpillar",
+  "item.entomia.butterfly_spawn_egg": "Butterfly Spawn Egg",
+  "entity.entomia.dung_beetle": "Dung Beetle",
+  "item.entomia.dung_beetle_spawn_egg": "Dung Beetle Spawn Egg",
+  "item.entomia.earthworm": "Earthworm",
+  "item.entomia.dung": "Dung",
+  "block.entomia.dung_pat": "Dung Pat",
+  "entomia.configuration.dungInterval": "Dung interval"
+}

@@ -1,0 +1,89 @@
+# Entomia: la wiki
+
+Mod ambientale per Minecraft 1.21.1 (NeoForge) che inserisce gli insetti nell'ecosistema.
+Principio: ogni comportamento reale diventa una meccanica, semplificata per il gioco.
+
+## Afidi
+
+Non sono entità: vivono sulle colture (grano, carote, patate, barbabietole) e si riconoscono dai puntini verdi.
+
+**Quando compaiono.** Solo su colture immature, quando almeno 4 delle 8 piante vicine sono uguali (monocoltura) e non ci sono fiori entro 4 blocchi. La probabilità è `aphidChance` nel file `config/entomia-common.toml` (predefinita 0,03 a ogni random tick).
+
+**Conseguenze**
+- la pianta cresce 4 volte più lentamente;
+- può **regredire** di uno stadio;
+- l'infestazione passa alle colture accanto, se senza fiori;
+- al raccolto si ottiene circa metà del bottino.
+
+**Come difendersi**
+- piantare fiori vicino al campo (prevenzione);
+- alternare colture diverse (prevenzione);
+- liberare coccinelle (cura);
+- raccogliere o togliere le piante colpite.
+
+## Coccinella
+
+**Dove.** Pianure, pianure di girasoli, prati, foreste e foreste fiorite, su erba e con luce.
+
+**Comportamento**
+- vola per spostarsi (apre le elitre e batte le ali) e si posa quando è ferma;
+- cerca le colture con afidi entro 8 blocchi e li mangia;
+- senza prede si avvicina ai fiori;
+- fugge dai ragni.
+
+**Riproduzione.** Dopo 4 pasti nasce una nuova coccinella, se ce ne sono meno di 6 entro 16 blocchi.
+
+**Predatori**
+- **Ragni** (anche delle caverne): la cacciano.
+- **Rane:** la catturano con la lingua.
+- Galline e pappagalli non la toccano: in natura i colori vivaci avvisano gli uccelli che ha un sapore cattivo.
+
+**Coccinella in bottiglia.** Clic con una bottiglia di vetro per catturarla; clic su un blocco per liberarla (torna la bottiglia). Una coccinella liberata così non sparisce quando ti allontani.
+
+**Forma gialla.** Circa 3 coccinelle su 100 sono gialle (25 su 100 i figli di una gialla). Restano gialle anche in bottiglia.
+
+## Farfalle
+
+Le adulte volano tra fiori e colture, impollinando: una visita a una coltura immatura può farla crescere di uno stadio. Dopo 3 visite depongono un bruco sulla pianta ospite, se è entro 4 blocchi e la zona non è affollata.
+
+| Specie | Biomi principali | Pianta ospite |
+|---|---|---|
+| Cavolaia | pianure, foreste, paludi, fiumi | barbabietole |
+| Macaone | pianure, prati, savane | carote |
+| Vanessa io | foreste, taighe | felci |
+| Monarca | girasoli, savane, foreste fiorite | dente di leone, girasole |
+| Morfo blu | giungle | liane, foglie della giungla |
+| Aurora | foreste fiorite, prati, betulle | allium |
+| Apollo | prati, ciliegi, alture | tappeto di muschio |
+| Antiopa | taighe e betulle | foglie di betulla |
+
+**Ciclo vitale.** Bruco (2 minuti) → crisalide (2 minuti) → farfalla della stessa specie.
+
+**Danno.** I bruchi rosicchiano la pianta ospite: su carote e barbabietole possono farla regredire.
+
+**Predatori.** Le galline beccano bruchi e crisalidi; le rane mangiano bruchi e farfalle.
+
+## Lombrico
+
+Si trova **zappando** terra o erba: 5% di base, 20% con acqua vicina, 35% sotto la pioggia.
+
+- **Compostiera:** quasi sempre aggiunge un livello (85%).
+- **Esca:** tienilo nell'altra mano mentre peschi. Quando prendi un pesce se ne consuma uno, e nel 50% dei casi ottieni un secondo pesce.
+- **Galline:** è il loro cibo, si possono allevare con i lombrichi.
+
+## Letame e scarabeo stercorario
+
+**Letame.** Mucche, pecore, maiali e cavalli ogni tanto lo lasciano sull'erba (in media ogni 5 minuti, `dungInterval` nel config; non succede con `mobGriefing` disattivato). Al massimo 4 mucchietti nella stessa zona; col tempo scompaiono. Si raccoglie e si composta.
+
+**Scarabeo.** Arriva attirato dall'odore (o con l'uovo generatore). Stacca una pallina, la fa rotolare via e la interra: le colture entro 2 blocchi dal punto possono crescere di uno stadio.
+
+**Predatori:** le rane.
+
+**Come sfruttarlo:** tieni il pascolo accanto al campo.
+
+## Il ciclo dell'orto
+
+Campo fitto senza fiori → afidi → raccolto ridotto. Coccinelle e fiori riportano l'equilibrio. Ragni e rane vicino all'orto riducono le coccinelle: conviene illuminare il campo.
+
+## In programma
+Larva di coccinella, grillo, cicala, falena, lucciola.

@@ -1,0 +1,136 @@
+package net.vinetwigs.entomia.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.vinetwigs.entomia.Butterfly;
+import net.vinetwigs.entomia.Caterpillar;
+import net.vinetwigs.entomia.DungBeetle;
+import net.vinetwigs.entomia.Entomia;
+import net.vinetwigs.entomia.Ladybug;
+
+@EventBusSubscriber(modid = Entomia.MODID, value = Dist.CLIENT)
+public class EntomiaClient {
+    private static final ModelLayerLocation LADYBUG = new ModelLayerLocation(id("ladybug"), "main");
+
+    private static final ModelLayerLocation BUTTERFLY = new ModelLayerLocation(id("butterfly"), "main");
+    private static final ModelLayerLocation CATERPILLAR = new ModelLayerLocation(id("caterpillar"), "main");
+
+    private static final ModelLayerLocation DUNG_BEETLE = new ModelLayerLocation(id("dung_beetle"), "main");
+
+    @SubscribeEvent
+    static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(LADYBUG, LadybugModel::createBodyLayer);
+        event.registerLayerDefinition(BUTTERFLY, ButterflyModel::createBodyLayer);
+        event.registerLayerDefinition(CATERPILLAR, CaterpillarModel::createBodyLayer);
+        event.registerLayerDefinition(DUNG_BEETLE, DungBeetleModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Entomia.LADYBUG.get(), LadybugRenderer::new);
+        event.registerEntityRenderer(Entomia.BUTTERFLY.get(), ButterflyRenderer::new);
+        event.registerEntityRenderer(Entomia.CATERPILLAR.get(), CaterpillarRenderer::new);
+        event.registerEntityRenderer(Entomia.DUNG_BEETLE.get(), DungBeetleRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void registerParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(Entomia.APHID.get(), sprites -> (type, level, x, y, z, dx, dy, dz) ->
+                new AphidParticle(level, x, y, z, sprites));
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Entomia.MODID, path);
+    }
+
+    private static class LadybugRenderer extends MobRenderer<Ladybug, LadybugModel> {
+        LadybugRenderer(EntityRendererProvider.Context context) {
+            super(context, new LadybugModel(context.bakeLayer(LADYBUG)), 0.12F);
+        }
+
+        @Override
+        protected void scale(Ladybug ladybug, PoseStack pose, float partialTick) {
+            pose.scale(0.6F, 0.6F, 0.6F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Ladybug ladybug) {
+            return id(ladybug.isYellow() ? "textures/entity/ladybug_yellow.png" : "textures/entity/ladybug.png");
+        }
+    }
+
+    private static class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel> {
+        ButterflyRenderer(EntityRendererProvider.Context context) {
+            super(context, new ButterflyModel(context.bakeLayer(BUTTERFLY)), 0.15F);
+        }
+
+        @Override
+        protected void scale(Butterfly insect, PoseStack pose, float partialTick) {
+            pose.scale(0.8F, 0.8F, 0.8F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Butterfly insect) {
+            return id("textures/entity/butterfly/" + insect.species().id + ".png");
+        }
+    }
+
+    private static class CaterpillarRenderer extends MobRenderer<Caterpillar, CaterpillarModel> {
+        CaterpillarRenderer(EntityRendererProvider.Context context) {
+            super(context, new CaterpillarModel(context.bakeLayer(CATERPILLAR)), 0.1F);
+        }
+
+        @Override
+        protected void scale(Caterpillar insect, PoseStack pose, float partialTick) {
+            pose.scale(0.7F, 0.7F, 0.7F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Caterpillar insect) {
+            return id("textures/entity/caterpillar/" + insect.species().id + ".png");
+        }
+    }
+
+    private static class DungBeetleRenderer extends MobRenderer<DungBeetle, DungBeetleModel> {
+        DungBeetleRenderer(EntityRendererProvider.Context context) {
+            super(context, new DungBeetleModel(context.bakeLayer(DUNG_BEETLE)), 0.15F);
+        }
+
+        @Override
+        protected void scale(DungBeetle beetle, PoseStack pose, float partialTick) {
+            pose.scale(0.7F, 0.7F, 0.7F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(DungBeetle beetle) {
+            return id("textures/entity/dung_beetle.png");
+        }
+    }
+
+    private static class AphidParticle extends TextureSheetParticle {
+        AphidParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites) {
+            super(level, x, y, z);
+            pickSprite(sprites);
+            lifetime = 21;
+            quadSize = 0.07F;
+            hasPhysics = false;
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+        }
+    }
+}

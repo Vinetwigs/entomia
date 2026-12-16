@@ -1,0 +1,15 @@
+{
+  "entity.entomia.ladybug": "Coccinella",
+  "item.entomia.ladybug_jar": "Coccinella in bottiglia",
+  "item.entomia.ladybug_spawn_egg": "Uovo generatore di coccinella",
+  "entomia.configuration.aphidChance": "Probabilità degli afidi",
+  "entity.entomia.butterfly": "Farfalla",
+  "entity.entomia.caterpillar": "Bruco",
+  "item.entomia.butterfly_spawn_egg": "Uovo generatore di farfalla",
+  "entity.entomia.dung_beetle": "Scarabeo stercorario",
+  "item.entomia.dung_beetle_spawn_egg": "Uovo generatore di scarabeo stercorario",
+  "item.entomia.earthworm": "Lombrico",
+  "item.entomia.dung": "Letame",
+  "block.entomia.dung_pat": "Mucchietto di letame",
+  "entomia.configuration.dungInterval": "Intervallo del letame"
+}

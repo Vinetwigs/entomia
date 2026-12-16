@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "entomia:item/ladybug_jar"}, "overrides": [{"predicate": {"custom_model_data": 1}, "model": "entomia:item/ladybug_jar_yellow"}]}
