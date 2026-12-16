@@ -1,5 +1,7 @@
 # Entomia Wiki
 
+![Entomia](images/banner.webp)
+
 Entomia adds insects to Minecraft 1.21.1 (NeoForge). Every one of them does something a real insect does, simplified so it's fun to play with.
 
 - [Aphids](#aphids)
@@ -16,6 +18,8 @@ Entomia adds insects to Minecraft 1.21.1 (NeoForge). Every one of them does some
 - [Looking after your farm](#looking-after-your-farm)
 
 ## Aphids
+
+![Aphids on wheat with a ladybug](images/aphids.jpg)
 
 Aphids aren't creatures you can hit. They live on crops (wheat, carrots, potatoes and beetroot), and you'll spot them as little green bugs on the plants.
 
@@ -37,6 +41,8 @@ Aphids aren't creatures you can hit. They live on crops (wheat, carrots, potatoe
 
 ## Ladybug
 
+![Ladybugs over a farm](images/farm.jpg)
+
 Found on grass in plains, sunflower plains, meadows, forests and flower forests.
 
 Ladybugs fly from place to place and land when they have nothing to do. They look for crops with aphids and eat them. With no aphids around, they hang out near flowers. They keep away from spiders.
@@ -50,6 +56,8 @@ Ladybugs fly from place to place and land when they have nothing to do. They loo
 **Yellow ladybugs.** About 3 in 100 are yellow. The babies of a yellow one have a 1 in 4 chance of taking after their parent. They stay yellow in the bottle too.
 
 ## Butterflies
+
+![Butterflies among flowers](images/butterflies.jpg)
 
 Butterflies drift between flowers and crops. A visit to a growing crop can push it forward one stage. After three visits they leave a caterpillar on their host plant, if there's one within 4 blocks and the area isn't already crowded.
 
@@ -80,6 +88,8 @@ Hoe dirt or grass and you might turn one up. It's rare on dry ground, more likel
 
 ## Dung and dung beetle
 
+![A dung beetle rolling its ball](images/dung.jpg)
+
 **Dung.** Cows, sheep, pigs and horses leave it on the grass every now and then, about once every five minutes each. You won't get more than four piles in one spot, and they weather away over time. You can pick them up and compost them. Turning off `mobGriefing` stops animals from leaving any.
 
 **Dung beetle.** The smell brings them in. A beetle cuts out a ball, rolls it away and buries it, and crops within 2 blocks of that spot may grow a stage.
@@ -90,6 +100,8 @@ Hoe dirt or grass and you might turn one up. It's rare on dry ground, more likel
 
 ## Moth
 
+![Moths around a moth trap](images/moths.jpg)
+
 Moths fly over meadows and woods at night, and they're drawn to bright lights such as torches and lanterns.
 
 **Moth trap.** Craft it with a lantern in the middle and a piece of string on each of its four sides. It holds up to four moths. Right-click it with an empty hand to collect them.
@@ -98,15 +110,21 @@ A collected moth works as chicken feed, fishing bait (like the earthworm) or com
 
 ## Firefly
 
+![Fireflies over a pond at dusk](images/fireflies.jpg)
+
 Fireflies come out at night near water and away from artificial light, so seeing them is a good sign about the place. They flash as they float around, and they're gone by day.
 
 **Firefly in a bottle.** Catch one with a glass bottle and you get a little lamp you can place anywhere.
 
 ## Cricket
 
+![A cricket in the grass](images/cricket.jpg)
+
 Crickets live in the grass and sing at night, faster in warm places. They fall silent about two minutes before rain. If they all stop at once, find a roof.
 
 ## Cicada
+
+![A cicada on an oak trunk](images/cicada.jpg)
 
 Cicadas cling to tree trunks and buzz on dry days. Get closer than 4 blocks and they stop. If their log is broken, they die.
 

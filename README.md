@@ -1,26 +1,48 @@
-# Entomia
+<p align="center">
+  <img src="docs/images/banner.webp" alt="Entomia: butterflies, a ladybug and fireflies over a flower meadow" width="100%">
+</p>
 
-<img src="src/main/resources/entomia.png" alt="A ladybug sitting on a leaf" width="128">
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-1.21.1-4f7a2a" alt="Minecraft 1.21.1">
+  <img src="https://img.shields.io/badge/NeoForge-21.1-c9702a" alt="NeoForge 21.1">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5a6fa8" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <b><a href="#meet-the-insects">Insects</a></b> &nbsp;&middot;&nbsp;
+  <b><a href="#installing">Install</a></b> &nbsp;&middot;&nbsp;
+  <b><a href="docs/WIKI.md">Wiki</a></b>
+</p>
+
+
+# Entomia
 
 Entomia is a Minecraft mod that brings insects into the world as part of the ecosystem, not just as decoration. Each one borrows a real habit and turns it into something you can use, or something you have to work around.
 
-Made for **Minecraft 1.21.1** with **NeoForge 21.1**.
+## Meet the insects
 
-## What's inside
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/butterflies.jpg" alt="Butterflies" width="100%"><br><b>Butterflies.</b> Eight species that pollinate your crops and lay caterpillars on their favourite plants.</td>
+<td width="50%" valign="top"><img src="docs/images/aphids.jpg" alt="Aphids and ladybugs" width="100%"><br><b>Aphids and ladybugs.</b> Crowded fields with no flowers attract aphids. Ladybugs eat them, and you can carry one home in a bottle.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/fireflies.jpg" alt="Fireflies" width="100%"><br><b>Fireflies.</b> They light up clean, wet places. Catch one and you have a small lamp.</td>
+<td width="50%" valign="top"><img src="docs/images/moths.jpg" alt="Moths" width="100%"><br><b>Moths.</b> They head for your lights. A moth trap collects them for feed, bait or compost.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/dung.jpg" alt="Dung beetles" width="100%"><br><b>Dung beetles.</b> They roll away what your cattle leave behind and give nearby crops a boost.</td>
+<td width="50%" valign="top"><img src="docs/images/cicada.jpg" alt="Cicadas" width="100%"><br><b>Cicadas.</b> They buzz from tree trunks on warm days, and hush when you get close.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/cricket.jpg" alt="Crickets" width="100%"><br><b>Crickets.</b> They sing at night. When they all stop, rain is coming.</td>
+<td width="50%" valign="top"><img src="docs/images/farm.jpg" alt="A farm in balance" width="100%"><br><b>A farm in balance.</b> Mix your crops, plant flowers and let the ladybugs work.</td>
+</tr>
+</table>
 
-- **Aphids** show up on crowded fields with no flowers around, and they cut into your harvest.
-- **Ladybugs** eat those aphids. You can carry them to your farm in a glass bottle. A few of them are yellow.
-- **Butterflies** come in eight species. They pollinate crops and lay caterpillars on their favourite plants.
-- **Earthworms** turn up when you hoe damp soil. Compost them, feed them to chickens or take them fishing.
-- **Dung beetles** roll away what your cattle leave behind and give nearby crops a boost.
-- **Moths** head for your torches, and you can collect them with a moth trap.
-- **Fireflies** light up clean, wet places. In a bottle they make a small lamp.
-- **Crickets** sing at night and go quiet before it rains.
-- **Cicadas** buzz from tree trunks on warm days.
+**Earthworms** turn up when you hoe damp soil. Compost them, feed your chickens or take them fishing. An advancement tab walks you through everything, and the [wiki](docs/WIKI.md) has the details.
 
-There is also an advancement tab that walks you through all of it.
-
-The [wiki](docs/WIKI.md) has the details: where to find each insect, what it does and how to make use of it.
+<sub>Screenshots taken in game with vanilla textures and no shaders, on scenes built for the shot, with light colour grading.</sub>
 
 ## Installing
 
